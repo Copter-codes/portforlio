@@ -1,0 +1,28 @@
+// 1) สร้างรายการของที่ชอบจาก array
+const likes = ["บาสเกตบอล", "เล่นเกม", "ดูseries"];
+const list = document.querySelector("#likes");
+for (const like of likes) {
+  const li = document.createElement("li");
+  li.textContent = like;
+  list.append(li);
+}
+console.log("จำนวนรายการ:", list.children.length);
+
+// 2) ปุ่มเปลี่ยนคำทักทาย วนไปทีละคำ
+const greetings = [
+  "สวัสดี ผมชื่อคอปเตอร์",
+  "ยินดีที่ได้รู้จัก",
+  "เราชอบเล่นบาส",
+  "อยากได้เกรด 4 วิชานี้"
+];
+let index = 0;
+const greeting = document.querySelector("#greeting");
+const greetBtn = document.querySelector("#greetBtn");
+greetBtn.addEventListener("click", function () {
+  index = index + 1;
+  if (index === greetings.length) {
+    index = 0;
+  }
+  greeting.textContent = greetings[index];
+  console.log("index:", index);
+});
